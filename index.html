@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nasza Przyszłość</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #ffeef8;
+            overflow-x: hidden;
+        }
+
+        #main-container {
+            text-align: center;
+            transition: opacity 0.5s;
+        }
+
+        .couple-photo {
+            max-width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 30px;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #btn-yes {
+            background-color: #F4C2C2;
+            color: white;
+            z-index: 1000; /* Zawsze nad "Nie" */
+        }
+
+        #btn-no {
+            background-color: #FF10F0;
+            color: white;
+            position: relative;
+        }
+
+        /* Widok po kliknięciu TAK */
+        #success-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .final-photo {
+            max-width: 600px;
+            width: 90%;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-container">
+         <h1>Czy będziemy razem na zawsze?</h1>
+        <img src="456.jpg" alt="My" class="couple-photo">
+        
+        <div class="buttons-container">
+            <button id="btn-yes">TAK</button>
+            <button id="btn-no">NIE</button>
+        </div>
+    </div>
+
+    <div id="success-screen">
+        <h1 style="font-size: 3rem;">Wiedziałem Amelka love youuuu ❤️</h1>
+        <img src="123.gif" alt="Nasza przyszłość" class="final-photo">
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btn-no');
+        const btnYes = document.getElementById('btn-yes');
+        const mainContainer = document.getElementById('main-container');
+        const successScreen = document.getElementById('success-screen');
+
+        let yesScale = 1;
+        let noScale = 1;
+
+        // Logika przycisku NIE
+        btnNo.addEventListener('mouseover', () => {
+            // Ucieczka przycisku "Nie" (opcjonalnie, żeby było trudniej)
+            const x = Math.random() * (window.innerWidth - btnNo.clientWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.clientHeight);
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+
+            // Zwiększanie przycisku TAK
+            yesScale += 0.5;
+            btnYes.style.transform = `scale(${yesScale})`;
+
+            // Jeśli TAK jest już gigantyczne (zakrywa ekran)
+            if (yesScale > 100) {
+                btnYes.style.width = "100vw";
+                btnYes.style.height = "100vh";
+                btnYes.style.position = "fixed";
+                btnYes.style.top = "0";
+                btnYes.style.left = "0";
+                btnYes.innerText = "KLIKNIJ MNIE!";
+            }
+        });
+
+        // Blokada kliknięcia w NIE (nawet jeśli ktoś go złapie)
+        btnNo.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert("Ta opcja jest niedostępna! Spróbuj ponownie.");
+        });
+
+        // Logika przycisku TAK
+        btnYes.addEventListener('click', () => {
+            mainContainer.style.display = 'none';
+            successScreen.style.display = 'block';
+            document.body.style.backgroundColor = "#ffc1e3"; // Zmiana tła na bardziej różowe
+        });
+    </script>
+</body>
+</html>
